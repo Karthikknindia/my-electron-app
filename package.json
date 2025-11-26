@@ -1,14 +1,26 @@
 {
   "name": "my-electron-app",
-  "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
+  "version": "1.0.0",
   "private": true,
+  "main": "electron.main.js",
+  "scripts": {
+  "ng": "ng",
+
+  "start": "ng serve",
+  "ng:serve": "ng serve",
+
+  "electron:dev": "wait-on http://localhost:4200 && cross-env ELECTRON_DEV=true electron .",
+  "start:electron": "concurrently \"npm run ng:serve\" \"npm run electron:dev\"",  
+
+  "build": "ng build",
+  "watch": "ng build --watch --configuration development",
+  "test": "ng test",
+
+  "electron:prod": "ng build && cross-env ELECTRON_DEV=false electron .",
+
+  "build:electron": "ng build && electron-builder"
+},
+
   "dependencies": {
     "@angular/animations": "^18.2.0",
     "@angular/common": "^18.2.0",
@@ -27,12 +39,34 @@
     "@angular/cli": "^18.2.7",
     "@angular/compiler-cli": "^18.2.0",
     "@types/jasmine": "~5.1.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.3",
+    "electron-builder": "^26.0.12",
     "jasmine-core": "~5.2.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.5.2"
+    "typescript": "~5.5.2",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+    "appId": "com.yourcompany.myapp",
+    "productName": "MyElectronApp",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron.main.js"
+    }
   }
 }
